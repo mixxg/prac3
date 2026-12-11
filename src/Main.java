@@ -5,7 +5,14 @@ public class Main {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in, "UTF-8");
         System.out.println("Игра «Угадай число»");
-        playRound(input, new Random().nextInt(100) + 1);
+        Random random = new Random();
+        do {
+            if (playRound(input, random.nextInt(100) + 1) == 0) {
+                return;
+            }
+            System.out.println("Сыграть ещё раз? (да/нет)");
+        } while (input.hasNextLine()
+                && input.nextLine().trim().equalsIgnoreCase("да"));
     }
 
     static int playRound(Scanner input, int secret) {
