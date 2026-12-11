@@ -10,8 +10,24 @@ public class Main {
 
     static void playRound(Scanner input, int secret) {
         System.out.println("Угадайте число от 1 до 100.");
-        if (input.hasNextInt() && input.nextInt() == secret) {
-            System.out.println("Число угадано!");
+        while (input.hasNextLine()) {
+            int guess;
+            try {
+                guess = Integer.parseInt(input.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Введите целое число от 1 до 100.");
+                continue;
+            }
+            if (guess < 1 || guess > 100) {
+                System.out.println("Введите целое число от 1 до 100.");
+                continue;
+            }
+
+            if (guess == secret) {
+                System.out.println("Число угадано!");
+                return;
+            }
+            System.out.println(guess < secret ? "Больше." : "Меньше.");
         }
     }
 }
