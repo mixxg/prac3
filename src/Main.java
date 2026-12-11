@@ -8,10 +8,14 @@ public class Main {
         playRound(input, new Random().nextInt(100) + 1);
     }
 
-    static void playRound(Scanner input, int secret) {
+    static int playRound(Scanner input, int secret) {
         System.out.println("Угадайте число от 1 до 100.");
-        while (input.hasNextLine()) {
-            int guess;
+        int attempts = 0;
+        int guess = 0;
+        while (guess != secret) {
+            if (!input.hasNextLine()) {
+                return 0;
+            }
             try {
                 guess = Integer.parseInt(input.nextLine().trim());
             } catch (NumberFormatException e) {
@@ -23,11 +27,12 @@ public class Main {
                 continue;
             }
 
-            if (guess == secret) {
-                System.out.println("Число угадано!");
-                return;
+            attempts++;
+            if (guess != secret) {
+                System.out.println(guess < secret ? "Больше." : "Меньше.");
             }
-            System.out.println(guess < secret ? "Больше." : "Меньше.");
         }
+        System.out.println("Число угадано!");
+        return attempts;
     }
 }
