@@ -1,18 +1,52 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.stream.Collectors;
+
+import static java.nio.file.StandardOpenOption.APPEND;
+import static java.nio.file.StandardOpenOption.CREATE;
 
 public class Main {
+    private static final Path RECORDS = Path.of("records.txt");
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in, "UTF-8");
         System.out.println("Игра «Угадай число»");
         Random random = new Random();
         do {
-            if (playRound(input, random.nextInt(100) + 1) == 0) {
+            int attempts = playRound(input, random.nextInt(100) + 1);
+            if (attempts == 0) {
                 return;
             }
+            saveRecord(attempts);
+            showRecords();
             System.out.println("Сыграть ещё раз? (да/нет)");
         } while (input.hasNextLine()
                 && input.nextLine().trim().equalsIgnoreCase("да"));
+    }
+
+    private static void saveRecord(int attempts) {
+        try {
+            Files.writeString(RECORDS,
+                    attempts + System.lineSeparator(), CREATE, APPEND);
+        } catch (IOException e) {
+            System.out.println("Не удалось сохранить результат.");
+        }
+    }
+
+    private static void showRecords() {
+        try {
+            String results = Files.readAllLines(RECORDS).stream()
+                    .mapToInt(Integer::parseInt)
+                    .sorted()
+                    .mapToObj(Integer::toString)
+                    .collect(Collectors.joining(", "));
+            System.out.println("Рекорды (попыток): " + results);
+        } catch (IOException | NumberFormatException e) {
+            System.out.println("Не удалось прочитать таблицу рекордов.");
+        }
     }
 
     static int playRound(Scanner input, int secret) {
