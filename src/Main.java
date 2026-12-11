@@ -3,6 +3,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 import static java.nio.file.StandardOpenOption.APPEND;
 import static java.nio.file.StandardOpenOption.CREATE;
@@ -20,6 +21,7 @@ public class Main {
                 return;
             }
             saveRecord(attempts);
+            showRecords();
             System.out.println("Сыграть ещё раз? (да/нет)");
         } while (input.hasNextLine()
                 && input.nextLine().trim().equalsIgnoreCase("да"));
@@ -31,6 +33,19 @@ public class Main {
                     attempts + System.lineSeparator(), CREATE, APPEND);
         } catch (IOException e) {
             System.out.println("Не удалось сохранить результат.");
+        }
+    }
+
+    private static void showRecords() {
+        try {
+            String results = Files.readAllLines(RECORDS).stream()
+                    .mapToInt(Integer::parseInt)
+                    .sorted()
+                    .mapToObj(Integer::toString)
+                    .collect(Collectors.joining(", "));
+            System.out.println("Рекорды (попыток): " + results);
+        } catch (IOException | NumberFormatException e) {
+            System.out.println("Не удалось прочитать таблицу рекордов.");
         }
     }
 
