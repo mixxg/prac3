@@ -10,6 +10,7 @@ public class Main {
 
     static void playRound(Scanner input, int secret) {
         System.out.println("Угадайте число от 1 до 100.");
+        int attempts = 0;
         while (input.hasNextLine()) {
             int guess;
             try {
@@ -23,8 +24,9 @@ public class Main {
                 continue;
             }
 
+            attempts++;
             if (guess == secret) {
-                System.out.println("Число угадано!");
+                System.out.println("Число угадано! Попыток: " + attempts);
                 return;
             }
             System.out.println(guess < secret ? "Больше." : "Меньше.");
